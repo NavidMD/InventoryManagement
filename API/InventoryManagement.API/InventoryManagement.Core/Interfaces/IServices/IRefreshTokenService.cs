@@ -13,6 +13,7 @@ namespace InventoryManagement.Core.Interfaces.IServices
         string GenerateRefreshToken();
         string HashRefreshToken(string rawToken);
         Task<RawRefreshTokenResultModel> HandleRefreshToken(Employee employee, CancellationToken cancellationToken);
+        Task<RawRefreshTokenResultModel> IssueRefreshToken(Guid userId, CancellationToken cancellationToken);
         bool CheckRefreshTokenExpiration(RefreshTokenModel refreshToken);
     }
 }

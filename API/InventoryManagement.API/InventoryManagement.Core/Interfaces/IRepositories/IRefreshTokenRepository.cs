@@ -12,6 +12,7 @@ namespace InventoryManagement.Core.Interfaces.IRepositories
         Task<RefreshTokenModel> CreateAsync(RefreshTokenModel token);
         Task<RefreshTokenModel?> UpdateAsync(Guid tokenId, DateTime revokeTime);
         Task<RefreshTokenModel?> GetActiveRefreshTokenByUserId(Guid userId);
-
+        Task<RefreshTokenModel?> GetRefreshTokenByTokenHash(string tokenHash);
+        Task<int> RevokeAllByUserId(Guid userId, DateTime revokeTime);
     }
 }

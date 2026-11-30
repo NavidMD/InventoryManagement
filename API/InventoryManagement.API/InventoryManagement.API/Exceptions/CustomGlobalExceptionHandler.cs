@@ -1,5 +1,6 @@
 ﻿using InventoryManagement.Application.Exceptions;
 using Microsoft.AspNetCore.Diagnostics;
+using System.Security.Authentication;
 using ApplicationException = InventoryManagement.Application.Exceptions.ApplicationException;
 
 namespace InventoryManagement.API.Exceptions
@@ -8,9 +9,9 @@ namespace InventoryManagement.API.Exceptions
     {
         public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
         {
-            int statusCode;
-            string errorCode;
-            string message = exception.Message;
+            int statusCode; //200,400,500,...
+            string errorCode; //همون متن انگلیسی با حروف بزرگ
+            string message = exception.Message; //متن فارسی خطا
             switch (exception)
             {
                 case DuplicateUserException or InsufficientInventoryException:
@@ -19,8 +20,11 @@ namespace InventoryManagement.API.Exceptions
                 case EmployeeNotFoundException or UserNotFoundException or ReceiptNotFoundException:
                     statusCode = StatusCodes.Status404NotFound;
                     break;
-                case InvalidOtpException or OtpExpiredException:
+                case InvalidOtpException or OtpExpiredException or InvalidCredentialsException:
                     statusCode = StatusCodes.Status400BadRequest;
+                    break;
+                case InvalidRefreshTokenException:
+                    statusCode = StatusCodes.Status401Unauthorized;
                     break;
                 default:
                     statusCode = StatusCodes.Status500InternalServerError;

@@ -94,7 +94,7 @@ app.UseCors(options =>
 {
     options.AllowAnyHeader();
     options.AllowAnyMethod();
-    //options.WithOrigins("https://localhost:4200");
+    options.WithOrigins("http://localhost:4200");
     options.WithOrigins("https://localhost:7180");
     options.AllowCredentials();
 });

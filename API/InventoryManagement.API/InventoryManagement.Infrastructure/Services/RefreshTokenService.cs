@@ -26,7 +26,14 @@ namespace InventoryManagement.Infrastructure.Services
 
         public bool CheckRefreshTokenExpiration(RefreshTokenModel refreshToken)
         {
-            throw new NotImplementedException();
+            return refreshToken.ExpiresAt <= DateTime.UtcNow;
+        }
+
+        public string HashRefreshToken(string rawToken)
+        {
+            var rawTokenBytes = Encoding.UTF8.GetBytes(rawToken);
+            var hash = SHA256.HashData(rawTokenBytes);
+            return Convert.ToBase64String(hash);
         }
 
         public async Task<RawRefreshTokenResultModel> HandleRefreshToken(Employee employee, CancellationToken cancellationToken)
@@ -36,7 +43,13 @@ namespace InventoryManagement.Infrastructure.Services
             {
                 throw new UserNotFoundException();
             }
-            var userRefreshToken = await refreshTokenRepository.GetActiveRefreshTokenByUserId(user.Id);
+            return await IssueRefreshToken(user.Id, cancellationToken);
+        }
+
+        public async Task<RawRefreshTokenResultModel> IssueRefreshToken(Guid userId, CancellationToken cancellationToken)
+        {
+            //توکن فعال - دارای انقضا باقی مانده و باطل نشده
+            var userRefreshToken = await refreshTokenRepository.GetActiveRefreshTokenByUserId(userId);
             if (userRefreshToken != null)
             {
                 //revoke previous active token 
@@ -47,13 +60,12 @@ namespace InventoryManagement.Infrastructure.Services
                     throw new TokenOperationFailedException();
                 }
             }
-
             //create new token
             var newRawToken = GenerateRefreshToken();
             var newHash = HashRefreshToken(newRawToken);
             var refreshToken = new RefreshTokenModel()
             {
-                UserId = user.Id,
+                UserId = userId,
                 RefreshTokenHash = newHash,
                 CreatedAt = DateTime.UtcNow,
                 ExpiresAt = DateTime.UtcNow.AddDays(2),
@@ -61,13 +73,6 @@ namespace InventoryManagement.Infrastructure.Services
             };
             var createResult = await refreshTokenRepository.CreateAsync(refreshToken);
             return new RawRefreshTokenResultModel() { RawRefreshToken = newRawToken, ExpiresAt = createResult.ExpiresAt };
-        }
-
-        public string HashRefreshToken(string rawToken)
-        {
-            var rawTokenBytes = Encoding.UTF8.GetBytes(rawToken);
-            var hash = SHA256.HashData(rawTokenBytes);
-            return Convert.ToBase64String(hash);
         }
     }
 }

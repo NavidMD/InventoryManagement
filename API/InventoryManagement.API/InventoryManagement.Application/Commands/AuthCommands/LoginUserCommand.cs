@@ -1,4 +1,5 @@
 ﻿using InventoryManagement.Application.DTOs.CommandDTOs.AuthCommandDTOs;
+using InventoryManagement.Application.Exceptions;
 using InventoryManagement.Core.Interfaces.IRepositories;
 using InventoryManagement.Core.Interfaces.IServices;
 using InventoryManagement.Core.Models;
@@ -25,11 +26,7 @@ namespace InventoryManagement.Application.Commands.AuthCommands
                     StringComparison.OrdinalIgnoreCase)
                 )
             {
-                return new LoginResponseDTO()
-                {
-                    OtpRequired = false,
-                    Message = "اطلاعات وارد شده معتبر نمی باشد!"
-                };
+                throw new InvalidCredentialsException();
             }
             //checking database to see if there is an Active otp for this user
             var activeOtp = await otpRepository.GetActiveOtpByEmployeeIdAsync(employeeFoundByPersonnelCode.Id);
@@ -48,10 +45,13 @@ namespace InventoryManagement.Application.Commands.AuthCommands
                 }
                 else
                 {
+                    var remaining = ((int)Math.Max(0, (activeOtp.ExpireTime - DateTime.UtcNow).TotalMilliseconds));
                     return new LoginResponseDTO()
                     {
                         OtpRequired = true,
-                        Message = "کد ورود یکبار مصرف قبلا ارسال شده است!"
+                        Message = "کد ورود یکبار مصرف قبلا ارسال شده است!",
+                        ExpireInMilliseconds = remaining,
+                        PhoneNumber = employeeFoundByPersonnelCode.PhoneNumber
                     };
                 }
             }
@@ -64,7 +64,7 @@ namespace InventoryManagement.Application.Commands.AuthCommands
                 EmployeeId = employeeFoundByPersonnelCode.Id,
                 IsActive = true
             };
-            await otpRepository.CreateAsync(newOtpChallenge);
+            var createdOtp = await otpRepository.CreateAsync(newOtpChallenge);
 
             //creating email message for sending 
             var message = new EmailModel()
@@ -144,10 +144,13 @@ namespace InventoryManagement.Application.Commands.AuthCommands
             //sending email to user
             await emailService.SendEmailAsync(message, cancellationToken);
 
+            var remainingTime = ((int)Math.Max(0, (createdOtp.ExpireTime - DateTime.UtcNow).TotalMilliseconds));
             return new LoginResponseDTO()
             {
                 OtpRequired = true,
-                Message = "کد ورود یکبار مصرف برای ایمیل شما ارسال شد"
+                Message = "کد ورود یکبار مصرف برای ایمیل شما ارسال شد",
+                ExpireInMilliseconds = remainingTime,
+                PhoneNumber = employeeFoundByPersonnelCode.PhoneNumber
             };
         }
     }

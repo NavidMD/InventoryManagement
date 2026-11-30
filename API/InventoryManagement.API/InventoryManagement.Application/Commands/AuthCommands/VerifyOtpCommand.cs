@@ -58,7 +58,11 @@ namespace InventoryManagement.Application.Commands.AuthCommands
             }
             //generating access token + refresh token
             var refreshToken = await refreshTokenService.HandleRefreshToken(employee, cancellationToken);
-            var accessToken = await jwtService.GenerateToken(employee, cancellationToken);
+            var accessToken = await jwtService.HandleAccessToken(employee, cancellationToken);
+            if(accessToken == null || refreshToken == null)
+            {
+                throw new InvalidOperationException("خطای ناشناخته");
+            }
             return new VertificationResponseDTO()
             {
                 AccessToken = new AccessTokenResultModel()

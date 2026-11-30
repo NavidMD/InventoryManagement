@@ -1,0 +1,166 @@
+/* خود کامپوننت: عرض ثابت در دسکتاپ */
+:host {
+  display: block;
+  width: 260px;
+  flex-shrink: 0;
+}
+
+.sidebar {
+  height: 100%;
+  overflow: hidden;            /* خود سایدبار هیچ‌وقت اسکرول نمی‌خورد */
+  padding: 20px 16px;
+  background: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.logo {
+  width: 60px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+}
+
+/* ---------- تب‌ها ---------- */
+.menu {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.menu__item {
+  display: flex;
+  border: 1px solid var(--color-border-strong);
+  justify-content: center;
+  flex: 100%;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 10px;
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+}
+
+.menu__item:hover { background: var(--color-primary-50); }
+
+.menu__item.active {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-700);
+  font-weight: 700;
+}
+
+/* ---------- فیلترها ---------- */
+.filters {
+  flex: 1;                     /* فضای خالی بین تب‌ها و پروفایل را می‌گیرد */
+  min-height: 0;
+  overflow-y: auto;            /* فقط اگر صفحه خیلی کوتاه بود، همین بخش اسکرول می‌خورد */
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.filters h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.filters details {
+  margin-bottom: 8px;
+}
+
+.filters summary {
+  cursor: pointer;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.filters label {
+  display: block;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.filters input[type='checkbox'] {
+  accent-color: var(--color-primary);
+  margin-inline-end: 6px;
+}
+
+.clear-filter {
+  width: 100%;
+  border: 1px solid var(--color-border-strong);
+  gap: 6px;
+  padding:14px;
+  border-radius: 10px;
+  color: var(--color-text);
+}
+
+.price-range {
+  display: flex;
+  gap: 8px;
+}
+
+.price-range input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+/* ---------- پروفایل ---------- */
+.profile {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--color-primary-50);
+}
+
+.profile small {
+  display: block;
+  color: var(--color-text-muted);
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-primary-300);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+/* ---------- موبایل و تبلت ---------- */
+@media (max-width: 900px) {
+  :host { width: 100%; }
+
+  .sidebar {
+    border-inline-start: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .profile { display: none; }
+
+  /* گزینه‌های فیلتر کنار هم، تا صفحه کوتاه‌تر شود */
+  .filters label {
+    display: inline-block;
+    margin-inline-end: 16px;
+  }
+}

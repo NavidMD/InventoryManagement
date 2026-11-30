@@ -1,0 +1,99 @@
+/* You can add global styles to this file, and also import other style files */
+@import url("./styles/fonts.css");
+@import url("./styles/colors.css");
+/* @import url("./styles/colors2.css"); */
+@import url("./styles/typography.css");
+@import url("./styles/utilities.css");
+@import url("./styles/variables.css");
+@import 'ngx-toastr/toastr';
+@import url("./styles/reset.css");
+
+html, body { height: 100%; }
+
+.input-success-icon,
+.input-error-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.input-error-icon {
+  color: var(--color-input-invalid);
+
+}
+.input-success-icon {
+  color: var(--color-input-valid);
+}
+.input-hint-error {
+  color: var(--color-input-invalid);
+  font-size: var(--text-3xs);
+  position: absolute;
+  right: 2px;
+  bottom: -19px;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: white;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  box-shadow: 0 6px 16px var(--color-shadow);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 90%;
+}
+
+.btn--primary {
+  font-size: var(--text-md);
+  width: 100%;
+  height: 52px;
+  padding: 0 20px;
+  gap: 5px;
+  border-radius: 10px;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-900);
+}
+
+
+
+@media (max-width: 400px) {
+  .toast-container {
+    left: 0;
+    right: 0;
+    padding: 0 12px;
+  }
+  .toast-container .ngx-toastr {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 0 8px;
+  }
+}
+
+@media (min-width: 401px) {
+  .toast-container .ngx-toastr {
+    width: auto;
+    max-width: 400px;
+    min-width: 0;
+  }
+}

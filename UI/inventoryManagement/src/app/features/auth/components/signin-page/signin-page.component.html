@@ -1,0 +1,144 @@
+<main class="auth-page">
+  <div class="auth-card">
+    <mat-tab-group [selectedIndex]="selectedTab">
+      <mat-tab label="تایید اطلاعات ورود" [disabled]="selectedTab !== 0">
+        <section class="auth-main">
+          <header class="auth-brand">
+            <img
+              src="assets/logo/nmd-logo.svg"
+              class="website-logo"
+              alt=""
+            />
+          </header>
+          <form
+            class="auth-form"
+            [formGroup]="signinForm"
+            (ngSubmit)="requestOTP()"
+          >
+            <p> <i class="fa-solid fa-circle-info fa-lg" style="color: var(--icon-bg-primary);"></i> برای ورود کد پرسنلی و ایمیل خود را وارد کنید:</p>
+            <div class="field" style="position: relative;">
+              <label class="visually-hidden" for="email">ایمیل</label>
+              <input
+                class="field__input"
+                type="email"
+                id="email"
+                #emailInput
+                email
+                placeholder="ایمیل"
+                autocomplete="email"
+                formControlName="email"
+                (input)="emailChanged()"
+              />
+              @if (email.touched || email.dirty) {
+                @if (email.invalid) {
+                  <i class="fa-solid fa-exclamation fa-lg input-error-icon"></i>
+                }
+                @if (email.hasError('required')) {
+                  <span class="input-hint-error">ایمیل خود را وارد کنید</span>
+                } @else if (email.invalid) {
+                  <span class="input-hint-error">ایمیل وارد شده صحیح نیست</span>
+                }
+                @else {
+                  <i class="fa-solid fa-check fa-lg input-success-icon"></i>
+                }
+              }
+            </div>
+            <div class="field" style="position: relative;">
+              <label class="visually-hidden" for="personnelCode"
+                >کد پرسنلی</label
+              >
+              <input
+                class="field__input"
+                type="text"
+                id="personnelCode"
+                placeholder="کدپرسنلی"
+                formControlName="personnelCode"
+              />
+              @if (personnelCode.touched || personnelCode.dirty) {
+                @if(personnelCode.invalid) {
+                  <i class="fa-solid fa-exclamation fa-lg input-error-icon"></i>
+                }
+                @if(personnelCode.hasError('required')) {
+                  <span class="input-hint-error">کد پرسنلی خود را وارد کنید</span>
+                } @else if (personnelCode.value.length > 0 && personnelCode.value.length < 12) {
+                  <span class="input-hint-error">کد پرسنلی باید 12 رقم می باشد</span>
+                }
+                @else {
+                  <i class="fa-solid fa-check fa-lg input-success-icon"></i>
+                }
+              }
+            </div>
+            <button [disabled]="!signinForm.valid || loginRequestStatus() === 'loading'" class="btn btn--primary" type="submit">
+              @if(loginRequestStatus() === 'loading') {
+                <app-load-spinner></app-load-spinner>
+              }
+              @else if (loginRequestStatus() === 'success' && timerActive && !emailChanged()) {
+                وارد کردن رمز یکبار مصرف
+              }
+              @else {
+                دریافت رمز یکبار مصرف
+              }
+            </button>
+          </form>
+        </section>
+      </mat-tab>
+      <mat-tab label="تایید رمز عبور" [disabled]="selectedTab !== 1">
+        <section class="auth-main">
+          <header class="auth-brand">
+            <img
+              src="assets/logo/nmd-logo.svg"
+              class="website-logo"
+              alt=""
+            />
+          </header>
+          <form class="auth-form" [formGroup]="otpForm" (ngSubmit)="verifyOTP()">
+            <div class="otp-hint">
+              <p> کد ارسال شده به <span style="color: var(--color-text-link);">{{phoneNumber}}</span> را وارد کنید:</p>
+              <p (click)="selectedTab = 0" style="color: var(--color-text-link); cursor: pointer; font-size: var(--text-sm);">
+                <i class="fa-regular fa-pen-to-square"></i>
+                ویرایش
+              </p>
+            </div>
+
+            <div class="otp-boxes" dir="ltr">
+              @for (d of otpDigits(); track $index) {
+                <input
+                  class="otp-box"
+                  #otpInput
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="1"
+                  [value]="d"
+                  (input)="onDigitInput($index, $event)"
+                  (keydown.backspace)="onBackspace($index)"
+                  (paste)="onPaste($event, $index)"
+                />
+              }
+            </div>
+            @if (timerActive) {
+              <button type="button" disabled class="btn btn--resenOTP-disable"><span style="color: var(--color-text-link); opacity: 90%;">{{timer}}</span>تا ارسال مجدد رمز یکبار مصرف</button>
+            }
+            @else {
+              <button type="button" (click)="requestOTP()" class="btn btn--resenOTP">
+                @if(loginRequestStatus() === 'loading') {
+                  <app-load-spinner></app-load-spinner>
+                }
+                @else {
+                  ارسال مجدد رمز یکبار مصرف
+                }
+              </button>
+            }
+            <button [disabled]="!otpIsCompleted() || loginRequestStatus() === 'loading'" class="btn btn--primary" type="submit">
+              @if(otpVerifyingStatus()) {
+                <app-load-spinner></app-load-spinner>
+              }
+              @else {
+                ورود
+              }
+            </button>
+          </form>
+        </section>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</main>

@@ -21,17 +21,27 @@ namespace InventoryManagement.Infrastructure.Services
     public class JwtService(IConfiguration configuration, UserManager<User> userManager) : IJwtService
     {
         private readonly string _secretKey = configuration["Jwt:SecretKey"] ?? throw new InvalidOperationException("SecretKey is not configured!");
-        public async Task<TokenResultModel> GenerateToken(Employee employee, CancellationToken cancellationToken)
+        public async Task<TokenResultModel> HandleAccessToken(Employee employee, CancellationToken cancellationToken)
         {
-            //finding user in AspNetUsers table
             var user = await userManager.Users.FirstOrDefaultAsync(u => u.EmployeeId == employee.Id, cancellationToken);
+            if (user == null)
+            {
+                throw new UserNotFoundException();
+            }
+            return await IssueAccessToken(user.Id, cancellationToken);
+        }
+        public async Task<TokenResultModel> IssueAccessToken(Guid userId, CancellationToken cancellationToken)
+        {
+            var user = await userManager.Users.FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
             if (user == null)
             {
                 throw new UserNotFoundException();
             }
             var userRoles = await userManager.GetRolesAsync(user);
             if (userRoles.Count == 0)
+            {
                 throw new InvalidOperationException("User has no assigned role");
+            }
             var userRole = userRoles.First();
             //configuring token options
             var securityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_secretKey));

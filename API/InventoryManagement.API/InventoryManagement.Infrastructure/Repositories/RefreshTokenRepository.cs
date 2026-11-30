@@ -30,9 +30,22 @@ namespace InventoryManagement.Infrastructure.Repositories
         public async Task<RefreshTokenModel?> GetActiveRefreshTokenByUserId(Guid userId)
         {
             return await authDbContext.RefreshTokens
-                .Where(t => t.ExpiresAt >= DateTime.UtcNow)
                 .Where(t => t.RevokedAt == null)
                 .FirstOrDefaultAsync(t => t.UserId == userId);
+        }
+
+        public async Task<RefreshTokenModel?> GetRefreshTokenByTokenHash(string tokenHash)
+        {
+            return await authDbContext.RefreshTokens.FirstOrDefaultAsync(rt => rt.RefreshTokenHash == tokenHash);
+        }
+
+        public async Task<int> RevokeAllByUserId(Guid userId, DateTime revokeTime)
+        {
+            return await authDbContext.RefreshTokens
+                .Where(r => r.UserId == userId && r.RevokedAt == null)
+                .ExecuteUpdateAsync(setters => setters
+                    .SetProperty(x => x.RevokedAt, revokeTime)
+                );
         }
 
         public async Task<RefreshTokenModel?> UpdateAsync(Guid tokenId, DateTime revokeTime)

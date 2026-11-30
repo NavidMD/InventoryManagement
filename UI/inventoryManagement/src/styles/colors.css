@@ -8,6 +8,7 @@
   --color-primary-200: #C9C6F5;   /* focus ring, light borders */
   --color-primary-100: #DCDDF7;   /* sidebar active item background */
   --color-primary-50:  #EEEEFC;   /* subtle highlights */
+  --color-secondary:  rgba(148, 148, 255, 0.942); /*light blue buttons*/
 
   /* ---------- Backgrounds / Surfaces ---------- */
   --color-bg-page:        #E4E6F7;  /* outer lavender page background */
@@ -34,7 +35,11 @@
   --color-success-text:   #1E9E5A;
   --color-success-bg:     #DDF5E6;
   --color-success-border: #BDEBD0;
+  --color-input-valid: rgb(80, 174, 80);
+  --color-input-ring-valid: rgba(197, 229, 197, 0.924);
 
+  /* ---------- Status: Loading ---------- */
+  --color-loadSpinner: rgb(255, 255, 255);
   /* ---------- Status: Warning (Low Stock) ---------- */
   --color-warning-text:   #E08A1E;
   --color-warning-bg:     #FEF0D5;
@@ -42,8 +47,13 @@
   /* ---------- Status: Danger (Cancelled) ---------- */
   --color-danger-text:    #D93636;
   --color-danger-bg:      #FDE2E2;
+  --color-input-invalid: rgb(255, 86, 86);
+  --color-input-ring-invalid: rgb(255, 206, 206);
+  --color-disabled: #3e2fc835;
 
   /* ---------- Badges / Accents ---------- */
+  --color-badge-available: #44a154;
+  --color-badge-outofstock: rgb(183, 171, 171);
   --color-badge-cart:     #EF4444;  /* cart counter badge */
   --color-rating-star:    #F5B301;  /* review stars */
   --color-avatar-bg:      #5B5F9E;  /* "JD" avatar */
@@ -73,6 +83,7 @@
   --btn-search-bg:         var(--color-primary-400);
   --btn-outline-border:    var(--color-primary-600);
   --btn-outline-text:      var(--color-primary-600);
+  --btn-disabled:          var(--color-disabled);
 
   --nav-link:              var(--color-text-body);
   --nav-link-active:       var(--color-primary-600);
@@ -84,6 +95,10 @@
   --input-border:          var(--color-border);
   --input-placeholder:     var(--color-text-muted);
   --input-focus-ring:      var(--color-primary-200);
+  --input-focus-ring-valid:      var(--color-input-ring-valid);
+  --input-focus-ring-invalid:      var(--color-input-ring-invalid);
+
+  --icon-bg-primary:       var(--color-primary-700);
 
   --price-text:            var(--color-primary-600);
   --table-header-bg:       var(--color-bg-surface-alt);

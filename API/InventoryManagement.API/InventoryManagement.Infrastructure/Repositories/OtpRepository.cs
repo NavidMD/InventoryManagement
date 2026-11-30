@@ -29,7 +29,7 @@ namespace InventoryManagement.Infrastructure.Repositories
         public async Task<OtpModel?> GetActiveOtpByEmployeeIdAsync(Guid employeeId)
         {
             return await authDbContext.OtpChallenges
-                .Where(o => o.IsActive == true)
+                .Where(o => o.IsActive == true && o.IsUsed == false)
                 .FirstOrDefaultAsync(otp => otp.EmployeeId == employeeId);
         }
 

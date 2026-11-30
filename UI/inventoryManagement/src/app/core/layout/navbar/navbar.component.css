@@ -1,0 +1,19 @@
+:host {
+  display: block;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.topbar__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.breadcrumb {
+  color: var(--color-text-muted);
+}

@@ -10,7 +10,7 @@ namespace InventoryManagement.Core.Interfaces.IServices
 {
     public interface IJwtService
     {
-        Task<TokenResultModel> GenerateToken(Employee employee, CancellationToken cancellationToken);
-
+        Task<TokenResultModel> HandleAccessToken(Employee employee, CancellationToken cancellationToken);
+        Task<TokenResultModel> IssueAccessToken(Guid userId, CancellationToken cancellationToken);
     }
 }

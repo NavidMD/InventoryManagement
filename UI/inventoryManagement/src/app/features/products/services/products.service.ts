@@ -10,5 +10,4 @@ export class ProductsService {
   private readonly baseUrl = environment.apiBaseUrl;
   constructor() { }
 
-
 }

@@ -19,12 +19,23 @@ namespace InventoryManagement.Infrastructure.Configurations
 
             //Properties
             builder.Property(x => x.RefreshTokenHash)
-                .IsRequired();
+                .IsRequired()
+                .HasMaxLength(44);
             builder.Property(x => x.CreatedAt)
                 .IsRequired();
             builder.Property(x => x.RevokedAt);
             builder.Property(x => x.ExpiresAt)
                 .IsRequired();
+
+            //Unique Properties
+            //رفرش توکن ها یونیک هستند
+            //هر یوزر آی دی میتواند چندین رفرش توکن داشته باشد
+            //اما هر یوزر آی دی فقط یک رفرش توکن باطل نشده میتواند داشته باشد
+            builder.HasIndex(x => x.RefreshTokenHash)
+                .IsUnique();
+            builder.HasIndex(x => x.UserId)
+                .IsUnique()
+                .HasFilter("[RevokedAt] IS NULL");
 
             //Relations
             builder.HasOne<User>()

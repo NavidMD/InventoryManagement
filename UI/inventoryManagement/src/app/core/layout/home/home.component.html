@@ -1,0 +1,28 @@
+<div class="layout" dir="rtl">
+  <app-sidebar></app-sidebar>
+
+  <main class="main">
+    <app-navbar></app-navbar>
+    <app-page-header></app-page-header>
+
+    <!-- گرید کارت‌ها -->
+    <ng-scrollbar
+      orientation="vertical"
+      visibility="hover"
+      appearance="compact"
+      position="invertX"
+      thumbClass="custom-thumb"
+    >
+      <div class="grid">
+        <app-product-card></app-product-card>
+        <app-product-card></app-product-card>
+        <app-product-card></app-product-card>
+        <app-product-card></app-product-card>
+        <app-product-card></app-product-card>
+        <app-product-card></app-product-card>
+        <app-product-card></app-product-card>
+        <app-product-card></app-product-card>
+      </div>
+    </ng-scrollbar>
+  </main>
+</div>

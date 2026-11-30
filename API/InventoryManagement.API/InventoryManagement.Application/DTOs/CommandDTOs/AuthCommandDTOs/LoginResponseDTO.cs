@@ -12,5 +12,7 @@ namespace InventoryManagement.Application.DTOs.CommandDTOs.AuthCommandDTOs
     {
         public bool OtpRequired { get; set; }
         public string Message { get; set; }
+        public int? ExpireInMilliseconds { get; set; }
+        public string? PhoneNumber { get; set; }
     }
 }
