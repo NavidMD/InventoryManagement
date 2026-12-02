@@ -31,7 +31,9 @@ namespace InventoryManagement.Application.Queries.ReceiptQueries
                     ProductTitle = ri.Product!.Title,
                     ProductSerialNumber = ri.Product!.SerialNumber,
                     Quantity = ri.Quantity,
-                    ReceiptId = ri.ReceiptId
+                    ReceiptId = ri.ReceiptId,
+                    UnitPrice = ri.UnitPrice,
+                    TotalValue = r.TotalValue
                 }).ToList()
             });
         }

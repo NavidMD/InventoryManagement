@@ -15,5 +15,6 @@ namespace InventoryManagement.Application.DTOs.CommandDTOs.ProductCommandDTOs
         public string SerialNumber { get; set; } = string.Empty;
         public Guid CategoryId { get; set; }
         public int InitailStock { get; set; }
+        public decimal UnitPrice { get; set; }
     }
 }

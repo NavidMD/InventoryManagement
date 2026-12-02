@@ -17,7 +17,7 @@ namespace InventoryManagement.API.Exceptions
                 case DuplicateUserException or InsufficientInventoryException:
                     statusCode = StatusCodes.Status409Conflict;
                     break;
-                case EmployeeNotFoundException or UserNotFoundException or ReceiptNotFoundException:
+                case EmployeeNotFoundException or UserNotFoundException or ReceiptNotFoundException or ProductNotFoundException:
                     statusCode = StatusCodes.Status404NotFound;
                     break;
                 case InvalidOtpException or OtpExpiredException or InvalidCredentialsException:

@@ -17,6 +17,8 @@ namespace InventoryManagement.Core.Entities
         [Required]
         public Guid ProductId { get; set; }
         public Product? Product { get; set; }
+        public decimal UnitPrice { get; set; }
+        public decimal TotalValue { get; set; }
         [Required]
         public int Quantity { get; set; }
     }

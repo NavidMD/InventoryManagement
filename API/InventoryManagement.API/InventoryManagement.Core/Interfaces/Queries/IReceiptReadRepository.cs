@@ -10,5 +10,6 @@ namespace InventoryManagement.Core.Interfaces.Queries
     public interface IReceiptReadRepository
     {
         Task<IEnumerable<ReceiptReadModel>> GetByAdvancedFilterAsync(ReceiptAdvancedFilterModel filters, CancellationToken cancellationToken);
+        Task<List<ProductPriceReadModel>> GetPricesByIdsAsync(List<Guid> ids, CancellationToken cancellationToken);
     }
 }

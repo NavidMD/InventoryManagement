@@ -24,7 +24,8 @@ namespace InventoryManagement.Application.Queries.ProductQueries
                     SerialNumber = foundProduct.SerialNumber,
                     CategoryId = foundProduct.CategoryId,
                     CategoryTitle = foundProduct.Category!.Title,
-                    StorageBalance = foundProduct.Inventory!.StorageBalance
+                    StorageBalance = foundProduct.Inventory!.StorageBalance,
+                    UnitPrice = foundProduct.UnitPrice
                 };
             }
             throw new KeyNotFoundException("محصولی با این شناسه یافت نشد!");

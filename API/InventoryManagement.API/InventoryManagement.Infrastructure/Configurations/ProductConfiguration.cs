@@ -23,6 +23,8 @@ namespace InventoryManagement.Infrastructure.Configurations
             builder.Property(x => x.SerialNumber)
                 .IsRequired()
                 .HasMaxLength(6);
+            builder.Property(p => p.UnitPrice)
+                .HasPrecision(18, 0);
 
             //Unique Properties
             builder.HasIndex(x => x.SerialNumber)

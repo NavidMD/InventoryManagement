@@ -40,8 +40,23 @@ namespace InventoryManagement.Infrastructure.Queries
                         ProductTitle = ri.Product!.Title,
                         ProductSerialNumber = ri.Product!.SerialNumber,
                         ReceiptId = ri.ReceiptId,
-                        Quantity = ri.Quantity
+                        Quantity = ri.Quantity,
+                        UnitPrice = ri.UnitPrice,
+                        TotalValue = ri.TotalValue
                     }).ToList()
+                })
+                .ToListAsync(cancellationToken);
+        }
+
+        public async Task<List<ProductPriceReadModel>> GetPricesByIdsAsync(List<Guid> ids, CancellationToken cancellationToken)
+        {
+            return await context.Products
+                .AsNoTracking()
+                .Where(p =>  ids.Contains(p.Id))
+                .Select(p => new ProductPriceReadModel()
+                {
+                    ProductId = p.Id,
+                    UnitPrice = p.UnitPrice
                 })
                 .ToListAsync(cancellationToken);
         }

@@ -25,6 +25,7 @@ namespace InventoryManagement.Application.Commands.ProductCommands
                 {
                     StorageBalance = request.updatedProduct.StorageBalance,
                 },
+                UnitPrice = request.updatedProduct.UnitPrice
             };
             var response = await productRepository.UpdateAsync(request.productId, newProduct);
             if (response != null)
@@ -35,7 +36,8 @@ namespace InventoryManagement.Application.Commands.ProductCommands
                     Title = response.Title,
                     CategoryId = response.CategoryId,
                     SerialNumber = response.SerialNumber,
-                    StorageBalance = response.Inventory!.StorageBalance
+                    StorageBalance = response.Inventory!.StorageBalance,
+                    UnitPrice = response.UnitPrice
                 };
             }
             throw new KeyNotFoundException("محصولی با این شناسه جهت ویرایش یافت نشد!");

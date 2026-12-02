@@ -19,5 +19,6 @@ namespace InventoryManagement.Core.Entities
         public Guid EmployeeId { get; set; }
         public Employee? Employee { get; set; }
         public ICollection<ReceiptItem> ReceiptItems { get; set; } = new List<ReceiptItem>();
+        public decimal TotalValue { get; set; }
     }
 }

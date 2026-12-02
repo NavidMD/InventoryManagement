@@ -16,5 +16,6 @@ namespace InventoryManagement.Application.DTOs.QueryDTOs.ProductQueryDTOs
         public Guid CategoryId { get; set; }
         public string CategoryTitle { get; set; } = string.Empty;
         public int StorageBalance { get; set; }
+        public decimal UnitPrice { get; set; }
     }
 }

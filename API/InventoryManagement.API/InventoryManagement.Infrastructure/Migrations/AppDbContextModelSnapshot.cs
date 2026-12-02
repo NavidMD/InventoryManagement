@@ -151,6 +151,10 @@ namespace InventoryManagement.Infrastructure.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<decimal>("UnitPrice")
+                        .HasPrecision(18)
+                        .HasColumnType("decimal(18,0)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CategoryId");
@@ -180,6 +184,10 @@ namespace InventoryManagement.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasDefaultValueSql("NEXT VALUE FOR ReceiptNumberSequence");
 
+                    b.Property<decimal>("TotalValue")
+                        .HasPrecision(18)
+                        .HasColumnType("decimal(18,0)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("EmployeeId");
@@ -204,6 +212,14 @@ namespace InventoryManagement.Infrastructure.Migrations
 
                     b.Property<Guid>("ReceiptId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("TotalValue")
+                        .HasPrecision(18)
+                        .HasColumnType("decimal(18,0)");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasPrecision(18)
+                        .HasColumnType("decimal(18,0)");
 
                     b.HasKey("Id");
 

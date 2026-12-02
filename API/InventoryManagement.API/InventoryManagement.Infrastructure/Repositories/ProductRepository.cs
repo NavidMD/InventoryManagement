@@ -53,6 +53,7 @@ namespace InventoryManagement.Infrastructure.Repositories
                 productFoundForUpdate.SerialNumber = updatedProduct.SerialNumber;
                 productFoundForUpdate.CategoryId = updatedProduct.CategoryId;
                 productFoundForUpdate.Inventory!.StorageBalance = updatedProduct.Inventory!.StorageBalance;
+                productFoundForUpdate.UnitPrice = updatedProduct.UnitPrice;
                 await context.SaveChangesAsync();
                 return productFoundForUpdate;
             }

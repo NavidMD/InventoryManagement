@@ -19,6 +19,10 @@ namespace InventoryManagement.Infrastructure.Configurations
             //Properties
             builder.Property(x => x.Quantity)
                 .IsRequired();
+            builder.Property(x => x.UnitPrice)
+                .HasPrecision(18, 0);
+            builder.Property(x => x.TotalValue)
+                .HasPrecision(18, 0);
 
             //Relations
             builder.HasOne(x => x.Receipt)

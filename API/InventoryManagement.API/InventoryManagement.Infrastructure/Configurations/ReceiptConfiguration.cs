@@ -23,6 +23,8 @@ namespace InventoryManagement.Infrastructure.Configurations
             builder.Property(x => x.DateCreated)
                 .IsRequired()
                 .HasDefaultValueSql("GETUTCDATE()");
+            builder.Property(x => x.TotalValue)
+                .HasPrecision(18, 0);
 
             //Unique Properties
             builder.HasIndex(x => x.ReceiptNumber)

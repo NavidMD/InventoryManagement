@@ -19,6 +19,7 @@ namespace InventoryManagement.Application.Commands.ProductCommands
             {
                 Title = request.newProduct.Title,
                 SerialNumber = request.newProduct.SerialNumber,
+                UnitPrice = request.newProduct.UnitPrice,
                 CategoryId = request.newProduct.CategoryId,
                 Inventory = new Inventory()
                 {
@@ -32,7 +33,8 @@ namespace InventoryManagement.Application.Commands.ProductCommands
                 Title = response.Title,
                 SerialNumber = response.SerialNumber,
                 CategoryId = response.CategoryId,
-                InitailStock = response.Inventory!.StorageBalance
+                InitailStock = response.Inventory!.StorageBalance,
+                UnitPrice = response.UnitPrice,
             };
         }
     }

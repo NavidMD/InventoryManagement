@@ -22,7 +22,8 @@ namespace InventoryManagement.Application.Queries.ProductQueries
                 CategoryId = p.CategoryId,
                 CategoryTitle = p.Category!.Title,
                 SerialNumber = p.SerialNumber,
-                StorageBalance = p.Inventory!.StorageBalance
+                StorageBalance = p.Inventory!.StorageBalance,
+                UnitPrice = p.UnitPrice
             }).ToList();
         }
     }
