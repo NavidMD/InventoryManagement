@@ -34,7 +34,8 @@ namespace InventoryManagement.Application.Queries.ReceiptQueries
                     ReceiptId = ri.ReceiptId,
                     UnitPrice = ri.UnitPrice,
                     TotalValue = r.TotalValue
-                }).ToList()
+                }).ToList(),
+                TotalValue = r.TotalValue
             });
         }
     }

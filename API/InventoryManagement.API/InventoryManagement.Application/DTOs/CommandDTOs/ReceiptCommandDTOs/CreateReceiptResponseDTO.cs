@@ -15,6 +15,7 @@ namespace InventoryManagement.Application.DTOs.CommandDTOs.ReceiptCommandDTOs
         public int ReceiptNumber { get; set; }
         public DateTime DateCreated { get; set; }
         public Guid EmployeeId { get; set; }
+        public decimal TotalValue { get; set; }
         public ICollection<CreateReceiptItemResponseDTO> ReceiptItems { get; set; } = new List<CreateReceiptItemResponseDTO>();
     }
 }

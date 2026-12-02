@@ -17,5 +17,6 @@ namespace InventoryManagement.Application.DTOs.QueryDTOs.ReceiptDTOs
         public string EmployeeName { get; set; } = string.Empty;
         public string DepartmentTitle { get; set; } = string.Empty;
         public ICollection<ReceiptItemDTO> ReceiptItems { get; set; } = new List<ReceiptItemDTO>();
+        public decimal TotalValue { get; set; }
     }
 }

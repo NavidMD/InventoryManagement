@@ -15,6 +15,7 @@ namespace InventoryManagement.Core.Models
         public string EmployeeName { get; set; } = string.Empty;
         public string DepartmentTitle { get; set; } = string.Empty;
         public ICollection<ReceiptItemReadModel> ReceiptItems { get; set; } = new List<ReceiptItemReadModel>();
+        public decimal TotalValue { get; set; }
     }
 
     public class ReceiptItemReadModel

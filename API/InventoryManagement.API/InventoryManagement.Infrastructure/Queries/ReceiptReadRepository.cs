@@ -43,7 +43,8 @@ namespace InventoryManagement.Infrastructure.Queries
                         Quantity = ri.Quantity,
                         UnitPrice = ri.UnitPrice,
                         TotalValue = ri.TotalValue
-                    }).ToList()
+                    }).ToList(),
+                    TotalValue = r.TotalValue
                 })
                 .ToListAsync(cancellationToken);
         }
