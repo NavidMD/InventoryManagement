@@ -89,6 +89,10 @@
 .btn--resenOTP-disable {
   background: none;
   color: var(--color-secondary);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
   box-shadow: none;
 }
 

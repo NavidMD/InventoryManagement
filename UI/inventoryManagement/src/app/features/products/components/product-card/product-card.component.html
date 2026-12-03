@@ -1,20 +1,18 @@
 <div class="card">
-
   <div class="card__img">
-    <!-- کلاس برچسب را عوض کنید: badge--in (موجود) | badge--low (کم‌موجود) | badge--out (ناموجود) -->
     <span class="badge badge--in">موجود</span>
     عکس محصول
   </div>
+  <small class="card__sku">شناسه: {{toPersianNumbers(productData.serialNumber)}}</small>
 
-  <small class="card__sku">SKU019832</small>
-  <h2>نام محصول</h2>
+  <h2>{{productData.title}}</h2>
 
   <div class="card__info">
     <div>
-      <p>موجودی</p><strong>۱۲ عدد</strong>
+      <p>موجودی</p><strong class="storage">{{toPersianNumbers(productData.storageBalance)}} عدد</strong>
     </div>
     <div>
-      <p>قیمت</p><strong class="price">۲۹,۶۲۴ تومان</strong>
+      <p>قیمت</p><strong class="price">{{formatPrice(productData.unitPrice)}} تومان</strong>
     </div>
   </div>
 

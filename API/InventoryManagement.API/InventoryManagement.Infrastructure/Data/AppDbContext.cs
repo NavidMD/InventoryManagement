@@ -20,6 +20,7 @@ namespace InventoryManagement.Infrastructure.Data
         public DbSet<Department> Departments { get; set; }
         public DbSet<Receipt> Receipts { get; set; }
         public DbSet<ReceiptItem> ReceiptItems { get; set; }
+        public DbSet<ProductImage> ProductImages { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -34,6 +35,7 @@ namespace InventoryManagement.Infrastructure.Data
             modelBuilder.ApplyConfiguration(new DepartmentConfiguration());
             modelBuilder.ApplyConfiguration(new ReceiptConfiguration());
             modelBuilder.ApplyConfiguration(new ReceiptItemConfiguration());
+            modelBuilder.ApplyConfiguration(new ProductImageConfiguration());
 
             base.OnModelCreating(modelBuilder);
         }

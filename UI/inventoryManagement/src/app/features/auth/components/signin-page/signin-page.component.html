@@ -93,7 +93,7 @@
           </header>
           <form class="auth-form" [formGroup]="otpForm" (ngSubmit)="verifyOTP()">
             <div class="otp-hint">
-              <p> کد ارسال شده به <span style="color: var(--color-text-link);">{{phoneNumber}}</span> را وارد کنید:</p>
+              <p> کد ارسال شده به <span style="color: var(--color-text-link); font-weight: bold; font-size: var(--text-lg);">{{phoneNumber}}</span> را وارد کنید:</p>
               <p (click)="selectedTab = 0" style="color: var(--color-text-link); cursor: pointer; font-size: var(--text-sm);">
                 <i class="fa-regular fa-pen-to-square"></i>
                 ویرایش
@@ -116,7 +116,7 @@
               }
             </div>
             @if (timerActive) {
-              <button type="button" disabled class="btn btn--resenOTP-disable"><span style="color: var(--color-text-link); opacity: 90%;">{{timer}}</span>تا ارسال مجدد رمز یکبار مصرف</button>
+              <button type="button" disabled class="btn btn--resenOTP-disable"><span style="color: var(--color-text-link); opacity: 90%; font-size: var(--text-md);">{{timer}}</span> تا ارسال مجدد رمز یکبار مصرف </button>
             }
             @else {
               <button type="button" (click)="requestOTP()" class="btn btn--resenOTP">

@@ -165,6 +165,39 @@ namespace InventoryManagement.Infrastructure.Migrations
                     b.ToTable("Products", (string)null);
                 });
 
+            modelBuilder.Entity("InventoryManagement.Core.Entities.ProductImage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("DisplayOrder")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("IsPrimary")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId")
+                        .IsUnique()
+                        .HasFilter("[IsPrimary] = 1");
+
+                    b.ToTable("ProductImages", (string)null);
+                });
+
             modelBuilder.Entity("InventoryManagement.Core.Entities.Receipt", b =>
                 {
                     b.Property<Guid>("Id")
@@ -273,6 +306,17 @@ namespace InventoryManagement.Infrastructure.Migrations
                     b.Navigation("Category");
                 });
 
+            modelBuilder.Entity("InventoryManagement.Core.Entities.ProductImage", b =>
+                {
+                    b.HasOne("InventoryManagement.Core.Entities.Product", "Product")
+                        .WithMany("Images")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("InventoryManagement.Core.Entities.Receipt", b =>
                 {
                     b.HasOne("InventoryManagement.Core.Entities.Employee", "Employee")
@@ -322,6 +366,8 @@ namespace InventoryManagement.Infrastructure.Migrations
 
             modelBuilder.Entity("InventoryManagement.Core.Entities.Product", b =>
                 {
+                    b.Navigation("Images");
+
                     b.Navigation("Inventory");
                 });
 
