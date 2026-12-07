@@ -1,6 +1,9 @@
 ﻿using InventoryManagement.Core.Options;
 using InventoryManagement.Infrastructure.Data;
+using InventoryManagement.Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using System;
@@ -8,14 +11,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Identity;
-using InventoryManagement.Infrastructure.Identity;
 
 namespace InventoryManagement.Infrastructure
 {
     public static class InfrastructureDependencyInjections
     {
-        public static IServiceCollection AddInfrastructureDI(this IServiceCollection services)
+        public static IServiceCollection AddInfrastructureDI(this IServiceCollection services, IConfiguration configuration)
         {
             services.AddDbContext<AppDbContext>((provider, options) =>
             {
@@ -25,6 +26,7 @@ namespace InventoryManagement.Infrastructure
             {
                 options.UseSqlServer(provider.GetRequiredService<IOptionsSnapshot<ConnectionStringOptions>>().Value.IdentityConnection);
             });
+            services.Configure<FileStorageOptions>(configuration.GetSection(FileStorageOptions.SectionName));
             //Identity Configurations
             services.AddIdentityApiEndpoints<User>()
                 .AddRoles<IdentityRole<Guid>>()

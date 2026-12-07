@@ -12,7 +12,7 @@ namespace InventoryManagement.API
             services.AddAuthentication();
             services.AddAuthorization();
             services.AddApplicationDI();
-            services.AddInfrastructureDI();
+            services.AddInfrastructureDI(configuration);
             services.AddCoreDI(configuration);
             return services;
         }

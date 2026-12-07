@@ -13,7 +13,6 @@ namespace InventoryManagement.Core
     {
         public static IServiceCollection AddCoreDI(this IServiceCollection services, IConfiguration configurations)
         {
-            services.Configure<ConnectionStringOptions>(configurations.GetSection(ConnectionStringOptions.SectionName));
             return services;
         }
     }

@@ -26,6 +26,12 @@ namespace InventoryManagement.API.Exceptions
                 case InvalidRefreshTokenException:
                     statusCode = StatusCodes.Status401Unauthorized;
                     break;
+                case ExtensionNotSupportedException:
+                    statusCode = StatusCodes.Status415UnsupportedMediaType;
+                    break;
+                case MaxImageSizeException:
+                    statusCode = StatusCodes.Status413PayloadTooLarge;
+                    break;
                 default:
                     statusCode = StatusCodes.Status500InternalServerError;
                     message = "خطای غیر منتظره ای رخ داده است!";

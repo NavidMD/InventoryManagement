@@ -29,7 +29,9 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddExceptionHandler<CustomGlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 
+//dependency injection
 builder.Services.AddProjectDI(builder.Configuration);
+
 //repositories
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
@@ -46,9 +48,10 @@ builder.Services.AddScoped<IOtpService, OtpService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IJwtService, JwtService>();
 builder.Services.AddScoped<IRefreshTokenService, RefreshTokenService>();
+builder.Services.AddScoped<IFileStorageService, FileStorageService>();
+
 //transactions
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-
 
 //JWT Configuration
 builder.Services.AddAuthentication(options =>
@@ -89,6 +92,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseStaticFiles();
 
 app.UseCors(options =>
 {
