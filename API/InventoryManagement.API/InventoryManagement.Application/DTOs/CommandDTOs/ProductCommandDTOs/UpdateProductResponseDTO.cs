@@ -1,4 +1,5 @@
-﻿using System;
+﻿using InventoryManagement.Application.DTOs.QueryDTOs.DefaultDTOs;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -14,5 +15,6 @@ namespace InventoryManagement.Application.DTOs.CommandDTOs.ProductCommandDTOs
         public Guid CategoryId { get; set; }
         public int StorageBalance { get; set; }
         public decimal UnitPrice { get; set; }
+        public List<ProductImagesDTO> Images { get; set; } = new List<ProductImagesDTO>();
     }
 }

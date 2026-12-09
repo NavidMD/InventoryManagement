@@ -1,4 +1,5 @@
-﻿using InventoryManagement.Core.Entities;
+﻿using InventoryManagement.Application.DTOs.QueryDTOs.DefaultDTOs;
+using InventoryManagement.Core.Entities;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -16,5 +17,6 @@ namespace InventoryManagement.Application.DTOs.CommandDTOs.ProductCommandDTOs
         public Guid CategoryId { get; set; }
         public int InitailStock { get; set; }
         public decimal UnitPrice { get; set; }
+        public List<ProductImagesDTO> Images { get; set; } = new List<ProductImagesDTO>();
     }
 }

@@ -1,4 +1,6 @@
-﻿using InventoryManagement.Core.Entities;
+﻿using InventoryManagement.Application.DTOs.QueryDTOs.DefaultDTOs;
+using InventoryManagement.Core.Entities;
+using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -15,5 +17,8 @@ namespace InventoryManagement.Application.DTOs.CommandDTOs.ProductCommandDTOs
         public Guid CategoryId { get; set; }
         public int StorageBalance { get; set; }
         public decimal UnitPrice { get; set; }
+        public List<IFormFile> NewImages { get; set; } = new List<IFormFile>();
+        public List<Guid> DeletedImageIds { get; set; } = new List<Guid>();
+
     }
 }

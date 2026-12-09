@@ -1,4 +1,5 @@
 ﻿using InventoryManagement.Core.Entities;
+using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -15,5 +16,6 @@ namespace InventoryManagement.Application.DTOs.CommandDTOs.ProductCommandDTOs
         public Guid CategoryId { get; set; }
         public int InitialStock { get; set; }
         public decimal UnitPrice { get; set; }
+        public List<IFormFile> Images { get; set; } = new List<IFormFile>();
     }
 }

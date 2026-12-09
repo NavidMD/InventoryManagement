@@ -18,6 +18,9 @@ namespace InventoryManagement.Infrastructure
     {
         public static IServiceCollection AddInfrastructureDI(this IServiceCollection services, IConfiguration configuration)
         {
+            services.Configure<ConnectionStringOptions>(configuration.GetSection(ConnectionStringOptions.SectionName));
+            services.Configure<FileStorageOptions>(configuration.GetSection(FileStorageOptions.SectionName));
+
             services.AddDbContext<AppDbContext>((provider, options) =>
             {
                 options.UseSqlServer(provider.GetRequiredService<IOptionsSnapshot<ConnectionStringOptions>>().Value.DefaultConnection);
@@ -26,7 +29,6 @@ namespace InventoryManagement.Infrastructure
             {
                 options.UseSqlServer(provider.GetRequiredService<IOptionsSnapshot<ConnectionStringOptions>>().Value.IdentityConnection);
             });
-            services.Configure<FileStorageOptions>(configuration.GetSection(FileStorageOptions.SectionName));
             //Identity Configurations
             services.AddIdentityApiEndpoints<User>()
                 .AddRoles<IdentityRole<Guid>>()

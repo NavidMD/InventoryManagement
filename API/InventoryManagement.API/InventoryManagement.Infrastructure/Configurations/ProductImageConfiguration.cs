@@ -21,8 +21,7 @@ namespace InventoryManagement.Infrastructure.Configurations
                 .IsRequired()
                 .HasMaxLength(500);
             builder.Property<int>(x => x.DisplayOrder)
-                .IsRequired()
-                .HasDefaultValue(1);
+                .IsRequired();
             builder.Property(x => x.IsPrimary)
                 .IsRequired()
                 .HasDefaultValue(false);

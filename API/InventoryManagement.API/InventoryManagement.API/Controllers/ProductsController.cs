@@ -18,7 +18,7 @@ namespace InventoryManagement.API.Controllers
     {
         //POST : {apibaseurl}/api/products/addproduct
         [HttpPost("addproduct")]
-        public async Task<IActionResult> AddProduct([FromBody] CreateProductRequestDTO requset)
+        public async Task<IActionResult> AddProduct([FromForm] CreateProductRequestDTO requset)
         {
             var result = await mediator.Send(new CreateProductCommand(requset));
             return CreatedAtAction(nameof(GetProductById), new { productId = result.Id }, result);

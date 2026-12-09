@@ -1,4 +1,5 @@
-﻿using InventoryManagement.Application.DTOs.QueryDTOs.ProductQueryDTOs;
+﻿using InventoryManagement.Application.DTOs.QueryDTOs.DefaultDTOs;
+using InventoryManagement.Application.DTOs.QueryDTOs.ProductQueryDTOs;
 using InventoryManagement.Core.Interfaces.IRepositories;
 using MediatR;
 using System;
@@ -25,7 +26,15 @@ namespace InventoryManagement.Application.Queries.ProductQueries
                     CategoryId = foundProduct.CategoryId,
                     CategoryTitle = foundProduct.Category!.Title,
                     StorageBalance = foundProduct.Inventory!.StorageBalance,
-                    UnitPrice = foundProduct.UnitPrice
+                    UnitPrice = foundProduct.UnitPrice,
+                    Images = foundProduct.Images.Select(i => new ProductImagesDTO()
+                    {
+                        Id = i.Id,
+                        ImageUrl = i.ImageUrl,
+                        DisplayOrder = i.DisplayOrder,
+                        IsPrimary = i.IsPrimary,
+                        ProductId = i.ProductId
+                    }).ToList()
                 };
             }
             throw new KeyNotFoundException("محصولی با این شناسه یافت نشد!");

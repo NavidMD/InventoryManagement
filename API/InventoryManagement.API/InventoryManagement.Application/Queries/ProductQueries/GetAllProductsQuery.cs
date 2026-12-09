@@ -1,4 +1,5 @@
-﻿using InventoryManagement.Application.DTOs.QueryDTOs.ProductQueryDTOs;
+﻿using InventoryManagement.Application.DTOs.QueryDTOs.DefaultDTOs;
+using InventoryManagement.Application.DTOs.QueryDTOs.ProductQueryDTOs;
 using InventoryManagement.Core.Interfaces.IRepositories;
 using MediatR;
 using System;
@@ -23,7 +24,15 @@ namespace InventoryManagement.Application.Queries.ProductQueries
                 CategoryTitle = p.Category!.Title,
                 SerialNumber = p.SerialNumber,
                 StorageBalance = p.Inventory!.StorageBalance,
-                UnitPrice = p.UnitPrice
+                UnitPrice = p.UnitPrice,
+                Images = p.Images.Select(i => new ProductImagesDTO()
+                {
+                    Id = i.Id,
+                    ImageUrl = i.ImageUrl,
+                    DisplayOrder = i.DisplayOrder,
+                    IsPrimary = i.IsPrimary,
+                    ProductId = i.ProductId,
+                }).ToList()
             }).ToList();
         }
     }

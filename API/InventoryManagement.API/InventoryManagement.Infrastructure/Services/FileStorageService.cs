@@ -45,6 +45,7 @@ namespace InventoryManagement.Infrastructure.Services
             var fileName = $"{Guid.NewGuid()}{extension}";
             //مسیر کامل فایل
             var filePath = Path.Combine(_productsPath, fileName);
+
             try
             {
                 await using var destinationStream = new FileStream(
@@ -87,7 +88,7 @@ namespace InventoryManagement.Infrastructure.Services
                 return $"{_options.ProductsRequestPath.TrimEnd('/')}/{fileName}";
                 //localhost:7143/product-images/abc123.webp
             }
-            catch ()
+            catch
             {
                 if (File.Exists(filePath))
                 {
