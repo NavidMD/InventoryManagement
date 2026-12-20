@@ -1,10 +1,11 @@
-import { Component, Input } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, Input, OnInit } from '@angular/core';
 import { Product } from '../../models/product.model';
 
 @Component({
   selector: 'app-product-card',
   standalone: true,
   imports: [],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './product-card.component.html',
   styleUrl: './product-card.component.css',
 })
@@ -22,4 +23,5 @@ export class ProductCardComponent {
   formatPrice(price: number): string {
     return price.toLocaleString('fa-IR').replace(/٬/g, ',');
   }
+
 }

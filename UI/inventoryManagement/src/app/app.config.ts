@@ -38,5 +38,6 @@ export const appConfig: ApplicationConfig = {
           firstValueFrom(auth.refresh().pipe(catchError(() => of(null))));
       },
     },
+
   ],
 };

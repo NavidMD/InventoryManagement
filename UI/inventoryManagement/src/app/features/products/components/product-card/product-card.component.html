@@ -1,30 +1,66 @@
 <div class="card">
-  <div class="card__img">
-    <span class="badge badge--in">موجود</span>
-    عکس محصول
-  </div>
-  <small class="card__sku">شناسه: {{toPersianNumbers(productData.serialNumber)}}</small>
+  <div class="image-section">
+    <swiper-container
+      #swiper
+      slides-per-view="1"
+      pagination="true"
+      loop="true"
+    >
+      @for (image of productData.images; track image.id) {
+        <swiper-slide>
+          <div class="card__img">
+            <img [src]="image.imageUrl" [alt]="productData.title" />
+          </div>
+        </swiper-slide>
+      }
+    </swiper-container>
+    @if (productData.images.length > 1) {
+      <div class="swiper-button-section">
+        <button class="swiper-btn swiper-btn--prev" (click)="swiper.swiper.slidePrev()">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <button class="swiper-btn swiper-btn--next" (click)="swiper.swiper.slideNext()">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+      </div>
+    }
 
-  <h2>{{productData.title}}</h2>
+    <!-- @if (productData.storageBalance > 0) {
+      <span class="badge badge--in">موجود</span>
+    } @else {
+      <span class="badge badge--out">ناموجود</span>
+    } -->
+  </div>
+  <small class="card__sku">شناسه: {{ toPersianNumbers(productData.serialNumber) }}</small>
+
+  <h2>{{ productData.title }}</h2>
 
   <div class="card__info">
     <div>
-      <p>موجودی</p><strong class="storage">{{toPersianNumbers(productData.storageBalance)}} عدد</strong>
+      <p>موجودی</p>
+      <strong class="storage"
+        >{{ toPersianNumbers(productData.storageBalance) }} عدد</strong
+      >
     </div>
     <div>
-      <p>قیمت</p><strong class="price">{{formatPrice(productData.unitPrice)}} تومان</strong>
+      <p>قیمت</p>
+      <strong class="price"
+        >{{ formatPrice(productData.unitPrice) }} تومان</strong
+      >
     </div>
   </div>
 
   <div class="card-action-btn">
     <div class="count">
-      <i class="btn fa-solid fa-plus" style="color: white;"></i>
-      <i class="btn fa-solid fa-minus" style="color: white;"></i>
+      <i class="btn fa-solid fa-plus" style="color: white"></i>
+      <i class="btn fa-solid fa-minus" style="color: white"></i>
     </div>
     <div class="options">
-      <i class="fa-regular fa-pen-to-square" style="color: var(--icon-bg-primary);"></i>
-      <i class="fa-solid fa-info" style="color: var(--icon-bg-primary);"></i>
+      <i
+        class="fa-regular fa-pen-to-square"
+        style="color: var(--icon-bg-primary)"
+      ></i>
+      <i class="fa-solid fa-info" style="color: var(--icon-bg-primary)"></i>
     </div>
   </div>
-
 </div>

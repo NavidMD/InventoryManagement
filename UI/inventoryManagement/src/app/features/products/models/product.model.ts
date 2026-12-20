@@ -6,4 +6,13 @@ export interface Product {
   categoryTitle: string;
   storageBalance: number;
   unitPrice: number;
+  images: ProductImagesDTO[];
+}
+
+export interface ProductImagesDTO {
+  id: string;
+  productId: string;
+  imageUrl: string;
+  displayOrder: number;
+  isPrimary: boolean;
 }
