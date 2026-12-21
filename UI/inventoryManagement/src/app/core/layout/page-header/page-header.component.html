@@ -16,8 +16,8 @@
 <div class="toolbar">
   <input type="search" class="search" placeholder="جستجوی اقلام..." />
   <div class="stats">
-    <span>اقلام: ۸</span>
-    <span>تعداد کل: ۳۶۴</span>
-    <span>ارزش کل: ۸۸,۸۱۰ تومان</span>
+    <span>اقلام: {{this.products()?.length}}</span>
+    <span>تعداد کل: {{totalStorageBalance! | persianNumberFormatter}}</span>
+    <span>ارزش کل: {{totalStorageValue! | priceFormatter}} تومان</span>
   </div>
 </div>

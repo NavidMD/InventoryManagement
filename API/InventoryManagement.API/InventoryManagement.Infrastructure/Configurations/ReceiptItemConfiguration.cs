@@ -29,10 +29,12 @@ namespace InventoryManagement.Infrastructure.Configurations
                 .WithMany(x => x.ReceiptItems)
                 .HasForeignKey(x => x.ReceiptId)
                 .OnDelete(DeleteBehavior.Cascade);
+
             builder.HasOne(x => x.Product)
                 .WithMany()
                 .HasForeignKey(x => x.ProductId)
-                .OnDelete(DeleteBehavior.Restrict);
+                //اگر محصول حذف شد مقدار کلید خارجی در سمت وابسته رابطه برابر با نال میشه ولی اطلاعات دیگه باقی میمونه
+                .OnDelete(DeleteBehavior.SetNull);
         }
     }
 }

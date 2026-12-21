@@ -15,7 +15,7 @@ namespace InventoryManagement.Core.Entities
         public Guid ReceiptId { get; set; }
         public Receipt? Receipt { get; set; }
         [Required]
-        public Guid ProductId { get; set; }
+        public Guid? ProductId { get; set; }
         public Product? Product { get; set; }
         public decimal UnitPrice { get; set; }
         public decimal TotalValue { get; set; }

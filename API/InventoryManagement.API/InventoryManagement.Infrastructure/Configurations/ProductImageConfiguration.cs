@@ -30,12 +30,6 @@ namespace InventoryManagement.Infrastructure.Configurations
             builder.HasIndex(x => x.ProductId)
                 .IsUnique()
                 .HasFilter("[IsPrimary] = 1");
-
-            //Relations
-            builder.HasOne(p => p.Product)
-                .WithMany(p => p.Images)
-                .HasForeignKey(p => p.ProductId)
-                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

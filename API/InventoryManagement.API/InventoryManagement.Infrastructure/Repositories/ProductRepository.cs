@@ -69,16 +69,24 @@ namespace InventoryManagement.Infrastructure.Repositories
 
         public async Task<bool> DeleteAsync(Guid id)
         {
-            var rowsDeleted = await context.Products
-                .Where(p => p.Id == id)
-                .ExecuteDeleteAsync();
-            return rowsDeleted > 0;
+            try
+            {
+                var rowsDeleted = await context.Products
+                    .Where(p => p.Id == id)
+                    .ExecuteDeleteAsync();
+                return rowsDeleted > 0;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message.ToString());
+                return false;
+            }
         }
 
-        public async Task<int> DecreaseInventoryAsync(Guid productId, int decreaseCount, CancellationToken cancellationToken)
+        public async Task<int> DecreaseInventoryAsync(Guid? productId, int decreaseCount, CancellationToken cancellationToken)
         {
             return await context.Inventories
-                .Where(i => i.ProductId == productId && i.StorageBalance >= decreaseCount)
+                .Where(i => i.ProductId == productId && productId != null && i.StorageBalance >= decreaseCount)
                 .ExecuteUpdateAsync(setters => setters
                     .SetProperty(x => x.StorageBalance, x => x.StorageBalance - decreaseCount),
                     cancellationToken);

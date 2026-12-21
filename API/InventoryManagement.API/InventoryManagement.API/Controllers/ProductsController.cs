@@ -39,7 +39,7 @@ namespace InventoryManagement.API.Controllers
         }
         //PUT : {apibaseurl}/api/products/{productId}
         [HttpPut("{productId:guid}")]
-        public async Task<IActionResult> UpdateProduct([FromRoute] Guid productId, [FromBody] UpdateProductRequestDTO newProductData)
+        public async Task<IActionResult> UpdateProduct([FromRoute] Guid productId, [FromForm] UpdateProductRequestDTO newProductData)
         {
             var result = await mediator.Send(new UpdateProductCommand(productId, newProductData));
             return Ok(result);
